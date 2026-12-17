@@ -13,7 +13,7 @@ permissions:
 jobs:
   build:
     name: Build RootHide package (zh-CN)
-    runs-on: macos-15
+    runs-on: macos-latest
     env:
       THEOS: ${{ github.workspace }}/theos
     steps:
