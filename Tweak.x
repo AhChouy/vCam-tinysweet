@@ -46,7 +46,7 @@
         @try {
             drawReplacementOntoBuffer(imageBuffer);
         } @catch (NSException *exception) {
-            VCamSetRuntimeStatus(@"renderError", exception.reason ?: @"Unknown render exception");
+            VCamSetRuntimeStatus(@"renderError", exception.reason ?: @"未知渲染异常");
             NSLog(@"[VCam] Failed to render replacement media: %@", exception);
         }
     }
@@ -92,9 +92,9 @@ static void VCamTryInstallCaptureHook(void) {
     VCamSetRuntimeStatus(@"hookAttempts", @(sVCamHookAttempts));
     if (!outputClass) {
         const char *error = dlerror();
-        VCamSetRuntimeStatus(@"hookDetail", error ? [NSString stringWithUTF8String:error] : @"BWNodeOutput is not registered yet");
+        VCamSetRuntimeStatus(@"hookDetail", error ? [NSString stringWithUTF8String:error] : @"BWNodeOutput 尚未注册");
     } else {
-        VCamSetRuntimeStatus(@"hookDetail", @"BWNodeOutput exists but emitSampleBuffer: is missing");
+        VCamSetRuntimeStatus(@"hookDetail", @"BWNodeOutput 已存在，但缺少 emitSampleBuffer:");
     }
 
     // Retry while the camera daemon is still bringing up its capture framework stack.

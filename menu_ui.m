@@ -652,6 +652,71 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     [_diagnosticTimer invalidate];
 }
 
+static NSString *VCamDisplayHookState(NSString *state) {
+    if (![state isKindOfClass:NSString.class] || state.length == 0) return @"未知";
+    NSDictionary<NSString *, NSString *> *names = @{
+        @"installed": @"已安装",
+        @"searching": @"检测中",
+        @"selector-not-found": @"未找到方法",
+        @"class-not-found": @"未找到类",
+        @"failed": @"安装失败",
+        @"unknown": @"未知",
+    };
+    return names[state.lowercaseString] ?: state;
+}
+
+static NSString *VCamDisplayMediaState(NSString *state) {
+    if (![state isKindOfClass:NSString.class] || state.length == 0) return @"未知";
+    NSDictionary<NSString *, NSString *> *names = @{
+        @"not-checked": @"未检查",
+        @"disabled": @"已关闭",
+        @"no-selection": @"未选择媒体",
+        @"loading": @"加载中",
+        @"loaded-image": @"图片已加载",
+        @"loaded-video": @"视频已加载",
+        @"image-open-failed": @"图片打开失败",
+        @"image-decode-failed": @"图片解码失败",
+        @"video-track-missing": @"缺少视频轨道",
+        @"video-player-failed": @"视频播放失败",
+        @"file-not-readable": @"文件不可读",
+        @"invalid-file": @"无效文件",
+        @"load-failed": @"加载失败",
+    };
+    return names[state.lowercaseString] ?: state;
+}
+
+static NSString *VCamDisplayFileAccess(NSString *access) {
+    if (![access isKindOfClass:NSString.class] || access.length == 0) return @"等待中";
+    NSString *key = access.lowercaseString;
+    if ([key isEqualToString:@"readable"]) return @"可读";
+    if ([key isEqualToString:@"failed"]) return @"失败";
+    if ([key isEqualToString:@"waiting"]) return @"等待中";
+    return access;
+}
+
+static NSString *VCamDisplayVideoPump(NSString *pump) {
+    if (![pump isKindOfClass:NSString.class] || pump.length == 0) return @"未激活";
+    NSDictionary<NSString *, NSString *> *names = @{
+        @"not-active": @"未激活",
+        @"starting": @"启动中",
+        @"active": @"运行中",
+        @"paused-camera-idle": @"相机空闲已暂停",
+        @"paused-by-user": @"用户已暂停",
+        @"paused-replacement-disabled": @"替换关闭已暂停",
+        @"player-failed": @"播放失败",
+        @"stopped": @"已停止",
+    };
+    return names[pump.lowercaseString] ?: pump;
+}
+
+static NSString *VCamDisplayWaiting(NSString *value) {
+    if (![value isKindOfClass:NSString.class] || value.length == 0) return @"等待中";
+    NSString *key = value.lowercaseString;
+    if ([key isEqualToString:@"waiting"]) return @"等待中";
+    if ([key isEqualToString:@"unknown"]) return @"未知";
+    return value;
+}
+
 - (NSString *)diagnosticText {
     NSDictionary *combined = VCamCopyRuntimeStatus();
     NSDictionary *daemonStatuses = [combined[@"daemonStatuses"] isKindOfClass:[NSDictionary class]] ? combined[@"daemonStatuses"] : @{};
@@ -672,7 +737,7 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     NSString *daemonLine = mediaLoaded ? [NSString stringWithFormat:@"相机守护进程注入：是（%@）", processName] : @"相机守护进程注入：否（未收到 mediaserverd 心跳）";
     NSString *heartbeatLine = heartbeatAge >= 0 ? [NSString stringWithFormat:@"mediaserverd 心跳：%@（%ld 秒前）", mediaLoaded ? @"正常" : @"超时", (long)heartbeatAge] : @"mediaserverd 心跳：未收到";
     NSString *frameLine = framesSeen ? [NSString stringWithFormat:@"相机帧：已接收（%@）", runtime[@"cameraFrameSize"] ?: @"大小未知"] : @"相机帧：等待中（请打开相机并开始预览）";
-    NSString *mediaLine = [NSString stringWithFormat:@"媒体：%@%@", mediaState.uppercaseString, mediaDetail.length ? [@" — " stringByAppendingString:mediaDetail] : @""];
+    NSString *mediaLine = [NSString stringWithFormat:@"媒体：%@%@", VCamDisplayMediaState(mediaState), mediaDetail.length ? [@" — " stringByAppendingString:mediaDetail] : @""];
     NSString *enabledLine = [runtime[@"replacementEnabled"] respondsToSelector:@selector(boolValue)]
         ? [NSString stringWithFormat:@"替换状态（mediaserverd）：%@", [runtime[@"replacementEnabled"] boolValue] ? @"开启" : @"关闭"]
         : @"替换状态（mediaserverd）：等待中";
@@ -683,21 +748,23 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
         ? [NSString stringWithFormat:@"媒体选择（守护进程）：已接收（%@）", selectionName.length ? selectionName : @"文件名不可用"]
         : @"媒体选择（守护进程）：未接收";
 
-    NSString *daemonVersion = [runtime[@"runtimeVersion"] isKindOfClass:NSString.class] ? runtime[@"runtimeVersion"] : @"unknown";
-    NSString *fileAccess = [runtime[@"mediaFileAccess"] isKindOfClass:NSString.class] ? [runtime[@"mediaFileAccess"] uppercaseString] : @"WAITING";
+    NSString *daemonVersion = [runtime[@"runtimeVersion"] isKindOfClass:NSString.class] ? runtime[@"runtimeVersion"] : @"未知";
+    if ([daemonVersion isEqualToString:@"unknown"]) daemonVersion = @"未知";
+    NSString *fileAccess = VCamDisplayFileAccess([runtime[@"mediaFileAccess"] isKindOfClass:NSString.class] ? runtime[@"mediaFileAccess"] : nil);
     NSString *videoPump = [runtime[@"videoFramePump"] isKindOfClass:NSString.class] ? runtime[@"videoFramePump"] : @"not-active";
-    NSString *videoFrameSize = [runtime[@"videoFrameSize"] isKindOfClass:NSString.class] ? runtime[@"videoFrameSize"] : @"waiting";
+    videoPump = VCamDisplayVideoPump(videoPump);
+    NSString *videoFrameSize = VCamDisplayWaiting([runtime[@"videoFrameSize"] isKindOfClass:NSString.class] ? runtime[@"videoFrameSize"] : nil);
     NSString *videoPlayerError = [runtime[@"videoPlayerError"] isKindOfClass:NSString.class] ? runtime[@"videoPlayerError"] : @"";
     NSMutableArray<NSString *> *lines = [NSMutableArray arrayWithArray:@[
         daemonLine,
         [NSString stringWithFormat:@"相机守护进程版本：%@", daemonVersion],
         heartbeatLine,
-        [NSString stringWithFormat:@"BWNodeOutput 钩子：%@", hookState.uppercaseString],
+        [NSString stringWithFormat:@"BWNodeOutput 钩子：%@", VCamDisplayHookState(hookState)],
         frameLine,
         enabledLine,
         selectionLine,
         [NSString stringWithFormat:@"媒体文件访问：%@", fileAccess],
-        [NSString stringWithFormat:@"视频帧泵：%@（%@）", videoPump.uppercaseString, videoFrameSize],
+        [NSString stringWithFormat:@"视频帧泵：%@（%@）", videoPump, videoFrameSize],
         mediaLine,
         outputLine,
         @"相机覆盖：前置与后置实时预览流"
