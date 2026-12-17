@@ -1,4 +1,4 @@
-name: Build VCam DEB packages
+name: Build VCam RootHide DEB (zh-CN)
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build:
-    name: Build rootless and RootHide packages
+    name: Build RootHide package (zh-CN)
     runs-on: macos-15
     env:
       THEOS: ${{ github.workspace }}/theos
@@ -78,17 +78,6 @@ jobs:
       - name: Set up GNU Make
         run: echo "$(brew --prefix)/opt/make/libexec/gnubin" >> "$GITHUB_PATH"
 
-      - name: Build rootless DEB
-        shell: bash
-        run: |
-          set -euo pipefail
-          make clean
-          make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless -j"$(sysctl -n hw.ncpu)"
-          mkdir -p dist
-          set -- packages/*.deb
-          test -f "$1"
-          cp "$1" dist/vcam-rootless.deb
-
       - name: Build RootHide DEB
         shell: bash
         run: |
@@ -96,14 +85,16 @@ jobs:
           make clean
           rm -f packages/*.deb
           make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide -j"$(sysctl -n hw.ncpu)"
+          mkdir -p dist
           set -- packages/*.deb
           test -f "$1"
-          cp "$1" dist/vcam-roothide.deb
+          cp "$1" dist/vcam-roothide-zh.deb
+          ls -lh dist/
 
-      - name: Upload DEB artifacts
+      - name: Upload DEB artifact
         uses: actions/upload-artifact@v4
         with:
-          name: vcam-deb-packages
-          path: dist/*.deb
+          name: vcam-roothide-zh
+          path: dist/vcam-roothide-zh.deb
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30

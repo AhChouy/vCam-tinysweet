@@ -281,7 +281,7 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     titleGroup.alignment = UIStackViewAlignmentLeading;
     titleGroup.spacing = 1;
     UILabel *title = VCamMakeLabel(@"VCam", [UIFont systemFontOfSize:22 weight:UIFontWeightBold], UIColor.whiteColor);
-    UILabel *byline = VCamMakeLabel(@"by tinysweet", [UIFont systemFontOfSize:11 weight:UIFontWeightMedium], [UIColor colorWithWhite:1 alpha:0.58]);
+    UILabel *byline = VCamMakeLabel(@"作者：tinysweet", [UIFont systemFontOfSize:11 weight:UIFontWeightMedium], [UIColor colorWithWhite:1 alpha:0.58]);
     [titleGroup addArrangedSubview:title];
     [titleGroup addArrangedSubview:byline];
     [header addArrangedSubview:titleGroup];
@@ -291,19 +291,19 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     [header addArrangedSubview:close];
     [stack addArrangedSubview:header];
 
-    _statusLabel = VCamMakeLabel(@"No replacement media selected", [UIFont systemFontOfSize:13], [UIColor colorWithWhite:1 alpha:0.72]);
+    _statusLabel = VCamMakeLabel(@"未选择替换媒体", [UIFont systemFontOfSize:13], [UIColor colorWithWhite:1 alpha:0.72]);
     [stack addArrangedSubview:_statusLabel];
 
-    UIButton *chooseButton = VCamMakeButton(@"Choose Photo / Video", [UIColor colorWithRed:0.20 green:0.42 blue:0.86 alpha:1], self, @selector(chooseMedia));
+    UIButton *chooseButton = VCamMakeButton(@"选择照片 / 视频", [UIColor colorWithRed:0.20 green:0.42 blue:0.86 alpha:1], self, @selector(chooseMedia));
     [stack addArrangedSubview:chooseButton];
 
-    _toggleButton = VCamMakeButton(@"Enable Replacement", [UIColor colorWithRed:0.13 green:0.52 blue:0.32 alpha:1], self, @selector(toggleReplacement));
+    _toggleButton = VCamMakeButton(@"启用画面替换", [UIColor colorWithRed:0.13 green:0.52 blue:0.32 alpha:1], self, @selector(toggleReplacement));
     [stack addArrangedSubview:_toggleButton];
 
-    _controlVisibilityButton = VCamMakeButton(@"Hide Control", [UIColor colorWithWhite:1 alpha:0.12], self, @selector(toggleFloatingControlVisibility));
+    _controlVisibilityButton = VCamMakeButton(@"隐藏悬浮球", [UIColor colorWithWhite:1 alpha:0.12], self, @selector(toggleFloatingControlVisibility));
     [stack addArrangedSubview:_controlVisibilityButton];
 
-    _settingsButton = VCamMakeButton(@"Settings", [UIColor colorWithWhite:1 alpha:0.12], self, @selector(toggleSettings));
+    _settingsButton = VCamMakeButton(@"设置", [UIColor colorWithWhite:1 alpha:0.12], self, @selector(toggleSettings));
     [stack addArrangedSubview:_settingsButton];
 
     UIStackView *settingsStack = [[UIStackView alloc] init];
@@ -319,10 +319,10 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     [_settingsContainer setLayoutMarginsRelativeArrangement:YES];
     [stack addArrangedSubview:_settingsContainer];
 
-    UILabel *settingsTitle = VCamMakeLabel(@"Control sensitivity", [UIFont systemFontOfSize:14 weight:UIFontWeightSemibold], UIColor.whiteColor);
+    UILabel *settingsTitle = VCamMakeLabel(@"调节灵敏度", [UIFont systemFontOfSize:14 weight:UIFontWeightSemibold], UIColor.whiteColor);
     [_settingsContainer addArrangedSubview:settingsTitle];
 
-    _movementStepLabel = VCamMakeLabel(@"Movement per tap", [UIFont systemFontOfSize:12 weight:UIFontWeightMedium], [UIColor colorWithWhite:1 alpha:0.82]);
+    _movementStepLabel = VCamMakeLabel(@"每次移动", [UIFont systemFontOfSize:12 weight:UIFontWeightMedium], [UIColor colorWithWhite:1 alpha:0.82]);
     [_settingsContainer addArrangedSubview:_movementStepLabel];
     _movementStepSlider = [[UISlider alloc] init];
     _movementStepSlider.minimumValue = 0;
@@ -333,7 +333,7 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     [_movementStepSlider addTarget:self action:@selector(movementStepChanged:) forControlEvents:UIControlEventValueChanged];
     [_settingsContainer addArrangedSubview:_movementStepSlider];
 
-    _zoomStepLabel = VCamMakeLabel(@"Zoom per tap", [UIFont systemFontOfSize:12 weight:UIFontWeightMedium], [UIColor colorWithWhite:1 alpha:0.82]);
+    _zoomStepLabel = VCamMakeLabel(@"每次缩放", [UIFont systemFontOfSize:12 weight:UIFontWeightMedium], [UIColor colorWithWhite:1 alpha:0.82]);
     [_settingsContainer addArrangedSubview:_zoomStepLabel];
     _zoomStepSlider = [[UISlider alloc] init];
     _zoomStepSlider.minimumValue = 0;
@@ -344,11 +344,11 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     [_zoomStepSlider addTarget:self action:@selector(zoomStepChanged:) forControlEvents:UIControlEventValueChanged];
     [_settingsContainer addArrangedSubview:_zoomStepSlider];
 
-    UILabel *settingsHint = VCamMakeLabel(@"Smaller steps give finer control. Larger steps move or zoom faster.", [UIFont systemFontOfSize:11], [UIColor colorWithWhite:1 alpha:0.58]);
+    UILabel *settingsHint = VCamMakeLabel(@"步长越小调节越精细，步长越大移动或缩放越快。", [UIFont systemFontOfSize:11], [UIColor colorWithWhite:1 alpha:0.58]);
     [_settingsContainer addArrangedSubview:settingsHint];
     [self refreshStepSettings];
 
-    _logsButton = VCamMakeButton(@"View Logs", [UIColor colorWithWhite:1 alpha:0.12], self, @selector(toggleLogs));
+    _logsButton = VCamMakeButton(@"查看日志", [UIColor colorWithWhite:1 alpha:0.12], self, @selector(toggleLogs));
     [stack addArrangedSubview:_logsButton];
 
     UIStackView *logsStack = [[UIStackView alloc] init];
@@ -359,17 +359,17 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     _logsContainer.hidden = YES;
     [stack addArrangedSubview:_logsContainer];
 
-    _diagnosticLabel = VCamMakeLabel(@"Checking camera service…", [UIFont monospacedSystemFontOfSize:10.5 weight:UIFontWeightRegular], [UIColor colorWithWhite:1 alpha:0.84]);
+    _diagnosticLabel = VCamMakeLabel(@"正在检测相机服务…", [UIFont monospacedSystemFontOfSize:10.5 weight:UIFontWeightRegular], [UIColor colorWithWhite:1 alpha:0.84]);
     _diagnosticLabel.backgroundColor = [UIColor colorWithWhite:0 alpha:0.20];
     _diagnosticLabel.layer.cornerRadius = 10;
     _diagnosticLabel.layer.masksToBounds = YES;
-    _diagnosticLabel.text = @"Checking camera service…";
+    _diagnosticLabel.text = @"正在检测相机服务…";
     [_logsContainer addArrangedSubview:_diagnosticLabel];
 
-    UIButton *copyDiagnostics = VCamMakeButton(@"Copy Logs", [UIColor colorWithWhite:1 alpha:0.12], self, @selector(copyDiagnostics));
+    UIButton *copyDiagnostics = VCamMakeButton(@"复制日志", [UIColor colorWithWhite:1 alpha:0.12], self, @selector(copyDiagnostics));
     [_logsContainer addArrangedSubview:copyDiagnostics];
 
-    UILabel *footer = VCamMakeLabel(@"Press Volume Up + Volume Down together to open or close VCam.",
+    UILabel *footer = VCamMakeLabel(@"同时按下音量＋和音量－键，打开或关闭 VCam。",
                                     [UIFont systemFontOfSize:12], [UIColor colorWithWhite:1 alpha:0.60]);
     [stack addArrangedSubview:footer];
 
@@ -406,7 +406,7 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     _floatingControl = [UIButton buttonWithType:UIButtonTypeSystem];
     [_floatingControl setImage:[UIImage systemImageNamed:@"slider.horizontal.3"] forState:UIControlStateNormal];
     _floatingControl.tintColor = UIColor.whiteColor;
-    _floatingControl.accessibilityLabel = @"Open camera controls";
+    _floatingControl.accessibilityLabel = @"打开相机控制面板";
     _floatingControl.backgroundColor = [UIColor colorWithWhite:0.08 alpha:0.94];
     _floatingControl.layer.cornerRadius = 19.0;
     _floatingControl.layer.borderWidth = 1;
@@ -458,35 +458,35 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
 
     // Rotation row: keep the two rotation actions together.
     UIStackView *row1 = [self horizontalRow];
-    [row1 addArrangedSubview:VCamMakeIconButton(@"rotate.left", @"Rotate left", self, @selector(rotateLeft))];
-    [row1 addArrangedSubview:VCamMakeIconButton(@"rotate.right", @"Rotate right", self, @selector(rotateRight))];
+    [row1 addArrangedSubview:VCamMakeIconButton(@"rotate.left", @"向左旋转", self, @selector(rotateLeft))];
+    [row1 addArrangedSubview:VCamMakeIconButton(@"rotate.right", @"向右旋转", self, @selector(rotateRight))];
     [row1 addArrangedSubview:[self spacer]];
 
     // Direction pad: up / left-reset-right / down, in their expected positions.
     UIStackView *row2 = [self horizontalRow];
     [row2 addArrangedSubview:[self spacer]];
-    [row2 addArrangedSubview:VCamMakeIconButton(@"arrow.up", @"Move up", self, @selector(moveUp))];
+    [row2 addArrangedSubview:VCamMakeIconButton(@"arrow.up", @"上移", self, @selector(moveUp))];
     [row2 addArrangedSubview:[self spacer]];
 
     UIStackView *row3 = [self horizontalRow];
-    [row3 addArrangedSubview:VCamMakeIconButton(@"arrow.left", @"Move left", self, @selector(moveLeft))];
-    [row3 addArrangedSubview:VCamMakeIconButton(@"scope", @"Reset position", self, @selector(resetPosition))];
-    [row3 addArrangedSubview:VCamMakeIconButton(@"arrow.right", @"Move right", self, @selector(moveRight))];
+    [row3 addArrangedSubview:VCamMakeIconButton(@"arrow.left", @"左移", self, @selector(moveLeft))];
+    [row3 addArrangedSubview:VCamMakeIconButton(@"scope", @"重置位置", self, @selector(resetPosition))];
+    [row3 addArrangedSubview:VCamMakeIconButton(@"arrow.right", @"右移", self, @selector(moveRight))];
 
     UIStackView *row4 = [self horizontalRow];
     [row4 addArrangedSubview:[self spacer]];
-    [row4 addArrangedSubview:VCamMakeIconButton(@"arrow.down", @"Move down", self, @selector(moveDown))];
+    [row4 addArrangedSubview:VCamMakeIconButton(@"arrow.down", @"下移", self, @selector(moveDown))];
     [row4 addArrangedSubview:[self spacer]];
 
     UIStackView *row5 = [self horizontalRow];
-    [row5 addArrangedSubview:VCamMakeIconButton(@"minus.magnifyingglass", @"Zoom out", self, @selector(zoomOut))];
-    [row5 addArrangedSubview:VCamMakeIconButton(@"plus.magnifyingglass", @"Zoom in", self, @selector(zoomIn))];
-    _videoButton = VCamMakeIconButton(@"pause.fill", @"Pause video", self, @selector(toggleVideoPlayback));
+    [row5 addArrangedSubview:VCamMakeIconButton(@"minus.magnifyingglass", @"缩小", self, @selector(zoomOut))];
+    [row5 addArrangedSubview:VCamMakeIconButton(@"plus.magnifyingglass", @"放大", self, @selector(zoomIn))];
+    _videoButton = VCamMakeIconButton(@"pause.fill", @"暂停视频", self, @selector(toggleVideoPlayback));
     [row5 addArrangedSubview:_videoButton];
 
     UIStackView *row6 = [self horizontalRow];
-    [row6 addArrangedSubview:VCamMakeIconButton(@"eye.slash", @"Hide floating control", self, @selector(hideFloatingControl))];
-    [row6 addArrangedSubview:VCamMakeIconButton(@"xmark", @"Close controls", self, @selector(toggleFloatingPanel))];
+    [row6 addArrangedSubview:VCamMakeIconButton(@"eye.slash", @"隐藏悬浮球", self, @selector(hideFloatingControl))];
+    [row6 addArrangedSubview:VCamMakeIconButton(@"xmark", @"关闭控制面板", self, @selector(toggleFloatingPanel))];
     [row6 addArrangedSubview:[self spacer]];
 
     [stack addArrangedSubview:row1];
@@ -540,7 +540,7 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
 
 - (void)updateControlVisibilityButton {
     BOOL hidden = _floatingControl.hidden;
-    [_controlVisibilityButton setTitle:(hidden ? @"Show Control" : @"Hide Control") forState:UIControlStateNormal];
+    [_controlVisibilityButton setTitle:(hidden ? @"显示悬浮球" : @"隐藏悬浮球") forState:UIControlStateNormal];
 }
 
 - (void)toggleFloatingControlVisibility {
@@ -565,7 +565,7 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     [_videoButton setImage:[UIImage systemImageNamed:symbol] forState:UIControlStateNormal];
     _videoButton.enabled = isVideo;
     _videoButton.alpha = isVideo ? 1.0 : 0.35;
-    _videoButton.accessibilityLabel = paused ? @"Resume video" : @"Pause video";
+    _videoButton.accessibilityLabel = paused ? @"继续播放视频" : @"暂停视频";
 }
 
 - (void)toggleVideoPlayback {
@@ -669,19 +669,19 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     NSString *renderError = [runtime[@"renderError"] isKindOfClass:[NSString class]] ? runtime[@"renderError"] : @"";
     NSInteger heartbeatAge = [runtime[@"heartbeatAgeSeconds"] respondsToSelector:@selector(integerValue)] ? [runtime[@"heartbeatAgeSeconds"] integerValue] : -1;
 
-    NSString *daemonLine = mediaLoaded ? [NSString stringWithFormat:@"Camera daemon injection: YES (%@)", processName] : @"Camera daemon injection: NO HEARTBEAT from mediaserverd";
-    NSString *heartbeatLine = heartbeatAge >= 0 ? [NSString stringWithFormat:@"mediaserverd heartbeat: %@ (%lds ago)", mediaLoaded ? @"ALIVE" : @"STALE", (long)heartbeatAge] : @"mediaserverd heartbeat: NOT RECEIVED";
-    NSString *frameLine = framesSeen ? [NSString stringWithFormat:@"Camera frames: RECEIVED (%@)", runtime[@"cameraFrameSize"] ?: @"size unknown"] : @"Camera frames: WAITING (open Camera and start preview)";
-    NSString *mediaLine = [NSString stringWithFormat:@"Media: %@%@", mediaState.uppercaseString, mediaDetail.length ? [@" — " stringByAppendingString:mediaDetail] : @""];
+    NSString *daemonLine = mediaLoaded ? [NSString stringWithFormat:@"相机守护进程注入：是（%@）", processName] : @"相机守护进程注入：否（未收到 mediaserverd 心跳）";
+    NSString *heartbeatLine = heartbeatAge >= 0 ? [NSString stringWithFormat:@"mediaserverd 心跳：%@（%ld 秒前）", mediaLoaded ? @"正常" : @"超时", (long)heartbeatAge] : @"mediaserverd 心跳：未收到";
+    NSString *frameLine = framesSeen ? [NSString stringWithFormat:@"相机帧：已接收（%@）", runtime[@"cameraFrameSize"] ?: @"大小未知"] : @"相机帧：等待中（请打开相机并开始预览）";
+    NSString *mediaLine = [NSString stringWithFormat:@"媒体：%@%@", mediaState.uppercaseString, mediaDetail.length ? [@" — " stringByAppendingString:mediaDetail] : @""];
     NSString *enabledLine = [runtime[@"replacementEnabled"] respondsToSelector:@selector(boolValue)]
-        ? [NSString stringWithFormat:@"Replacement state (mediaserverd): %@", [runtime[@"replacementEnabled"] boolValue] ? @"ON" : @"OFF"]
-        : @"Replacement state (mediaserverd): WAITING";
-    NSString *outputLine = rendered ? [NSString stringWithFormat:@"Buffer render call: SENT (%@)", runtime[@"renderedFrameSize"] ?: @"size unknown"] : @"Buffer render call: NOT SENT YET";
+        ? [NSString stringWithFormat:@"替换状态（mediaserverd）：%@", [runtime[@"replacementEnabled"] boolValue] ? @"开启" : @"关闭"]
+        : @"替换状态（mediaserverd）：等待中";
+    NSString *outputLine = rendered ? [NSString stringWithFormat:@"缓冲区渲染调用：已发送（%@）", runtime[@"renderedFrameSize"] ?: @"大小未知"] : @"缓冲区渲染调用：尚未发送";
     BOOL selectionReceived = [runtime[@"mediaSelectionReceived"] boolValue];
     NSString *selectionName = [runtime[@"mediaSelectionFilename"] isKindOfClass:NSString.class] ? runtime[@"mediaSelectionFilename"] : @"";
     NSString *selectionLine = selectionReceived
-        ? [NSString stringWithFormat:@"Media selection (daemon): RECEIVED (%@)", selectionName.length ? selectionName : @"filename unavailable"]
-        : @"Media selection (daemon): NOT RECEIVED";
+        ? [NSString stringWithFormat:@"媒体选择（守护进程）：已接收（%@）", selectionName.length ? selectionName : @"文件名不可用"]
+        : @"媒体选择（守护进程）：未接收";
 
     NSString *daemonVersion = [runtime[@"runtimeVersion"] isKindOfClass:NSString.class] ? runtime[@"runtimeVersion"] : @"unknown";
     NSString *fileAccess = [runtime[@"mediaFileAccess"] isKindOfClass:NSString.class] ? [runtime[@"mediaFileAccess"] uppercaseString] : @"WAITING";
@@ -690,45 +690,45 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     NSString *videoPlayerError = [runtime[@"videoPlayerError"] isKindOfClass:NSString.class] ? runtime[@"videoPlayerError"] : @"";
     NSMutableArray<NSString *> *lines = [NSMutableArray arrayWithArray:@[
         daemonLine,
-        [NSString stringWithFormat:@"Camera daemon version: %@", daemonVersion],
+        [NSString stringWithFormat:@"相机守护进程版本：%@", daemonVersion],
         heartbeatLine,
-        [NSString stringWithFormat:@"BWNodeOutput hook: %@", hookState.uppercaseString],
+        [NSString stringWithFormat:@"BWNodeOutput 钩子：%@", hookState.uppercaseString],
         frameLine,
         enabledLine,
         selectionLine,
-        [NSString stringWithFormat:@"Media file access: %@", fileAccess],
-        [NSString stringWithFormat:@"Video frame pump: %@ (%@)", videoPump.uppercaseString, videoFrameSize],
+        [NSString stringWithFormat:@"媒体文件访问：%@", fileAccess],
+        [NSString stringWithFormat:@"视频帧泵：%@（%@）", videoPump.uppercaseString, videoFrameSize],
         mediaLine,
         outputLine,
-        @"Camera coverage: front and rear live preview streams"
+        @"相机覆盖：前置与后置实时预览流"
     ]];
-    if (hookDetail.length) [lines addObject:[@"Hook detail: " stringByAppendingString:hookDetail]];
-    if (renderError.length) [lines addObject:[@"Render error: " stringByAppendingString:renderError]];
-    if (videoPlayerError.length) [lines addObject:[@"Video player error: " stringByAppendingString:videoPlayerError]];
+    if (hookDetail.length) [lines addObject:[@"钩子详情：" stringByAppendingString:hookDetail]];
+    if (renderError.length) [lines addObject:[@"渲染错误：" stringByAppendingString:renderError]];
+    if (videoPlayerError.length) [lines addObject:[@"视频播放器错误：" stringByAppendingString:videoPlayerError]];
     if ([runtime[@"mediaRetryCount"] respondsToSelector:@selector(integerValue)] && [runtime[@"mediaRetryCount"] integerValue] > 0) {
-        [lines addObject:[NSString stringWithFormat:@"Media load retries: %@ (next retry in %@s)", runtime[@"mediaRetryCount"], runtime[@"mediaRetryAfterSeconds"] ?: @"?"]];
+        [lines addObject:[NSString stringWithFormat:@"媒体加载重试：%@（%@ 秒后重试）", runtime[@"mediaRetryCount"], runtime[@"mediaRetryAfterSeconds"] ?: @"?"]];
     }
 
     if (!mediaLoaded) {
-        [lines addObject:@"Action: enable Tweak Injection in Relaxin and run a Userspace Reboot."];
+        [lines addObject:@"处理建议：请在 Relaxin 中启用 Tweak Injection，然后执行用户空间重启。"];
     } else if (![hookState isEqualToString:@"installed"]) {
-        [lines addObject:@"Action: the camera hook is not installed. Check Hook detail."];
+        [lines addObject:@"处理建议：相机钩子尚未安装，请查看「钩子详情」。"];
     } else if (!framesSeen) {
-        [lines addObject:@"Action: open the built-in Camera app and start a live preview."];
+        [lines addObject:@"处理建议：打开系统自带相机并开始实时预览。"];
     } else if ([mediaState isEqualToString:@"disabled"]) {
-        [lines addObject:@"Action: enable Replacement."];
+        [lines addObject:@"处理建议：启用画面替换。"];
     } else if ([mediaState isEqualToString:@"no-selection"]) {
-        [lines addObject:@"Action: choose a photo or video."];
+        [lines addObject:@"处理建议：选择一张照片或一段视频。"];
     } else if ([mediaState isEqualToString:@"file-not-readable"]) {
-        [lines addObject:@"Action: check Media file access and errno; confirm the camera daemon can open the file under /tmp/VCamMedia."];
+        [lines addObject:@"处理建议：检查媒体文件访问权限与 errno，确认相机守护进程可以打开 /tmp/VCamMedia 下的文件。"];
     } else if ([mediaState isEqualToString:@"video-player-failed"]) {
-        [lines addObject:@"Action: video playback was stopped safely. Re-import a compatible video; check Video player error for details."];
+        [lines addObject:@"处理建议：视频播放已安全停止，请重新导入兼容的视频，并查看「视频播放器错误」了解详情。"];
     } else if ([mediaState containsString:@"failed"] || [mediaState containsString:@"not-found"] || [mediaState containsString:@"missing"]) {
-        [lines addObject:@"Action: choose the media again and check Media file access."];
+        [lines addObject:@"处理建议：请重新选择媒体，并检查媒体文件访问状态。"];
     } else if (!rendered) {
-        [lines addObject:@"Action: wait for the camera frame to be replaced, then check Media above."];
+        [lines addObject:@"处理建议：等待相机帧被替换，然后查看上方的媒体状态。"];
     } else {
-        [lines addObject:@"Status: replacement frames are being submitted to the live camera stream."];
+        [lines addObject:@"状态：替换帧正在提交到实时相机流。"];
     }
     return [lines componentsJoinedByString:@"\n"];
 }
@@ -742,11 +742,11 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     NSString *path = VCamCopySetting(VCamMediaPathKey);
     BOOL enabled = [VCamCopySetting(VCamEnabledKey) boolValue];
     if ([path isKindOfClass:[NSString class]] && path.length > 0) {
-        _statusLabel.text = [NSString stringWithFormat:@"Selected: %@ · %@", path.lastPathComponent, enabled ? @"Enabled" : @"Disabled"];
+        _statusLabel.text = [NSString stringWithFormat:@"已选择：%@ · %@", path.lastPathComponent, enabled ? @"已启用" : @"已停用"];
     } else {
-        _statusLabel.text = @"No replacement media selected";
+        _statusLabel.text = @"未选择替换媒体";
     }
-    [_toggleButton setTitle:(enabled ? @"Disable Replacement" : @"Enable Replacement") forState:UIControlStateNormal];
+    [_toggleButton setTitle:(enabled ? @"禁用画面替换" : @"启用画面替换") forState:UIControlStateNormal];
     _toggleButton.backgroundColor = enabled ? [UIColor colorWithRed:0.66 green:0.25 blue:0.22 alpha:1]
                                             : [UIColor colorWithRed:0.13 green:0.52 blue:0.32 alpha:1];
     _diagnosticLabel.text = [self diagnosticText];
@@ -756,15 +756,15 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
 
 - (void)toggleLogs {
     _logsContainer.hidden = !_logsContainer.hidden;
-    [_logsButton setTitle:(_logsContainer.hidden ? @"View Logs" : @"Hide Logs") forState:UIControlStateNormal];
+    [_logsButton setTitle:(_logsContainer.hidden ? @"查看日志" : @"收起日志") forState:UIControlStateNormal];
     if (!_logsContainer.hidden) _diagnosticLabel.text = [self diagnosticText];
 }
 
 - (void)copyDiagnostics {
     UIPasteboard.generalPasteboard.string = [self diagnosticText];
     _logsContainer.hidden = NO;
-    [_logsButton setTitle:@"Hide Logs" forState:UIControlStateNormal];
-    _diagnosticLabel.text = [[self diagnosticText] stringByAppendingString:@"\n\nCopied to clipboard."];
+    [_logsButton setTitle:@"收起日志" forState:UIControlStateNormal];
+    _diagnosticLabel.text = [[self diagnosticText] stringByAppendingString:@"\n\n已复制到剪贴板。"];
 }
 
 - (void)setMenuVisible:(BOOL)visible {
@@ -831,8 +831,8 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
 
     dispatch_async(dispatch_get_main_queue(), ^{
         self->_statusLabel.text = [mediaType isEqualToString:@"video"]
-            ? @"Video optimized · Ready for camera"
-            : @"Media imported · Ready for camera";
+            ? @"视频已优化 · 可供相机使用"
+            : @"媒体已导入 · 可供相机使用";
         [self refreshStatus];
         [self updateVideoButton];
     });
@@ -857,7 +857,7 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     if (!videoTrack || !preset || !CMTIME_IS_NUMERIC(asset.duration) || CMTimeGetSeconds(asset.duration) <= 0.0) {
         [[NSFileManager defaultManager] removeItemAtPath:sourcePath error:nil];
         dispatch_async(dispatch_get_main_queue(), ^{
-            self->_statusLabel.text = @"Video format cannot be optimized for camera";
+            self->_statusLabel.text = @"该视频格式无法优化供相机使用";
             [self refreshStatus];
         });
         return;
@@ -867,7 +867,7 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     if (!session) {
         [[NSFileManager defaultManager] removeItemAtPath:sourcePath error:nil];
         dispatch_async(dispatch_get_main_queue(), ^{
-            self->_statusLabel.text = @"Could not prepare video optimizer";
+            self->_statusLabel.text = @"无法准备视频优化器";
             [self refreshStatus];
         });
         return;
@@ -884,7 +884,7 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     if (renderWidth < 2.0 || renderHeight < 2.0) {
         [[NSFileManager defaultManager] removeItemAtPath:sourcePath error:nil];
         dispatch_async(dispatch_get_main_queue(), ^{
-            self->_statusLabel.text = @"Video dimensions are invalid";
+            self->_statusLabel.text = @"视频尺寸无效";
             [self refreshStatus];
         });
         return;
@@ -897,7 +897,7 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     if (outputWidth < 2.0 || outputHeight < 2.0) {
         [[NSFileManager defaultManager] removeItemAtPath:sourcePath error:nil];
         dispatch_async(dispatch_get_main_queue(), ^{
-            self->_statusLabel.text = @"Video dimensions are too small to optimize";
+            self->_statusLabel.text = @"视频尺寸过小，无法优化";
             [self refreshStatus];
         });
         return;
@@ -934,7 +934,7 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     } else {
         [[NSFileManager defaultManager] removeItemAtPath:sourcePath error:nil];
         dispatch_async(dispatch_get_main_queue(), ^{
-            self->_statusLabel.text = @"No compatible video output format is available";
+            self->_statusLabel.text = @"没有可用的兼容视频输出格式";
             [self refreshStatus];
         });
         return;
@@ -947,8 +947,8 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     session.shouldOptimizeForNetworkUse = NO;
     dispatch_async(dispatch_get_main_queue(), ^{
         self->_statusLabel.text = [preset isEqualToString:AVAssetExportPreset1920x1080]
-            ? @"Optimizing video · 1080p / 30 FPS…"
-            : @"Optimizing video · 720p / 30 FPS…";
+            ? @"正在优化视频 · 1080p / 30 帧…"
+            : @"正在优化视频 · 720p / 30 帧…";
     });
 
     [session exportAsynchronouslyWithCompletionHandler:^{
@@ -961,11 +961,11 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
             [[NSFileManager defaultManager] removeItemAtPath:sourcePath error:nil];
             [self finishImportAtPath:outputPath mediaType:@"video" filename:filename];
         } else {
-            NSString *reason = session.error.localizedDescription ?: @"Unknown export error";
+            NSString *reason = session.error.localizedDescription ?: @"未知导出错误";
             [[NSFileManager defaultManager] removeItemAtPath:outputPath error:nil];
             [[NSFileManager defaultManager] removeItemAtPath:sourcePath error:nil];
             dispatch_async(dispatch_get_main_queue(), ^{
-                self->_statusLabel.text = [NSString stringWithFormat:@"Video optimization failed: %@", reason];
+                self->_statusLabel.text = [NSString stringWithFormat:@"视频优化失败：%@", reason];
                 [self refreshStatus];
             });
         }
@@ -977,14 +977,14 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     if ([provider hasItemConformingToTypeIdentifier:VCamMovieTypeIdentifier]) typeIdentifier = VCamMovieTypeIdentifier;
     else if ([provider hasItemConformingToTypeIdentifier:VCamImageTypeIdentifier]) typeIdentifier = VCamImageTypeIdentifier;
     if (!typeIdentifier) {
-        _statusLabel.text = @"Unsupported media type";
+        _statusLabel.text = @"不支持的媒体类型";
         return;
     }
 
-    _statusLabel.text = @"Importing media…";
+    _statusLabel.text = @"正在导入媒体…";
     [provider loadFileRepresentationForTypeIdentifier:typeIdentifier completionHandler:^(NSURL *temporaryURL, NSError *error) {
         if (!temporaryURL || error) {
-            dispatch_async(dispatch_get_main_queue(), ^{ self->_statusLabel.text = @"Could not import the selected media"; });
+            dispatch_async(dispatch_get_main_queue(), ^{ self->_statusLabel.text = @"无法导入所选媒体"; });
             return;
         }
 
@@ -996,7 +996,7 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
                                 attributes:@{ NSFilePosixPermissions: @0755 }
                                      error:&directoryError];
         if (directoryError) {
-            dispatch_async(dispatch_get_main_queue(), ^{ self->_statusLabel.text = @"Could not create shared media folder"; });
+            dispatch_async(dispatch_get_main_queue(), ^{ self->_statusLabel.text = @"无法创建共享媒体文件夹"; });
             return;
         }
 
@@ -1007,7 +1007,7 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
         NSError *copyError = nil;
         [fileManager copyItemAtURL:temporaryURL toURL:[NSURL fileURLWithPath:destination] error:&copyError];
         if (copyError) {
-            dispatch_async(dispatch_get_main_queue(), ^{ self->_statusLabel.text = @"Could not save selected media"; });
+            dispatch_async(dispatch_get_main_queue(), ^{ self->_statusLabel.text = @"无法保存所选媒体"; });
             return;
         }
 
@@ -1016,7 +1016,7 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
         NSDictionary *attributes = [fileManager attributesOfItemAtPath:destination error:nil];
         if (![attributes[NSFileType] isEqualToString:NSFileTypeRegular]) {
             [fileManager removeItemAtPath:destination error:nil];
-            dispatch_async(dispatch_get_main_queue(), ^{ self->_statusLabel.text = @"The selected media is not a regular file"; });
+            dispatch_async(dispatch_get_main_queue(), ^{ self->_statusLabel.text = @"所选媒体不是常规文件"; });
             return;
         }
 
@@ -1038,7 +1038,7 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
 
 - (void)toggleSettings {
     _settingsContainer.hidden = !_settingsContainer.hidden;
-    [_settingsButton setTitle:(_settingsContainer.hidden ? @"Settings" : @"Hide Settings") forState:UIControlStateNormal];
+    [_settingsButton setTitle:(_settingsContainer.hidden ? @"设置" : @"收起设置") forState:UIControlStateNormal];
     if (!_settingsContainer.hidden) [self refreshStepSettings];
 }
 
@@ -1051,8 +1051,8 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     for (NSUInteger index = 0; index < VCamZoomStepCount; index++) if (fabs(zoomStep - VCamZoomSteps[index]) < 0.000001) zoomIndex = index;
     _movementStepSlider.value = (float)moveIndex;
     _zoomStepSlider.value = (float)zoomIndex;
-    _movementStepLabel.text = [NSString stringWithFormat:@"Movement per tap: %.1f%%", moveStep * 100.0];
-    _zoomStepLabel.text = [NSString stringWithFormat:@"Zoom per tap: %.2f×", zoomStep];
+    _movementStepLabel.text = [NSString stringWithFormat:@"每次移动：%.1f%%", moveStep * 100.0];
+    _zoomStepLabel.text = [NSString stringWithFormat:@"每次缩放：%.2f×", zoomStep];
 }
 
 - (void)movementStepChanged:(UISlider *)slider {
@@ -1060,7 +1060,7 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     index = MAX(0, MIN((NSInteger)VCamMoveStepCount - 1, index));
     slider.value = (float)index;
     VCamSetSetting(VCamMoveStepKey, @(VCamMoveSteps[index]));
-    _movementStepLabel.text = [NSString stringWithFormat:@"Movement per tap: %.1f%%", VCamMoveSteps[index] * 100.0];
+    _movementStepLabel.text = [NSString stringWithFormat:@"每次移动：%.1f%%", VCamMoveSteps[index] * 100.0];
 }
 
 - (void)zoomStepChanged:(UISlider *)slider {
@@ -1068,7 +1068,7 @@ static UILabel *VCamMakeLabel(NSString *text, UIFont *font, UIColor *color) {
     index = MAX(0, MIN((NSInteger)VCamZoomStepCount - 1, index));
     slider.value = (float)index;
     VCamSetSetting(VCamZoomStepKey, @(VCamZoomSteps[index]));
-    _zoomStepLabel.text = [NSString stringWithFormat:@"Zoom per tap: %.2f×", VCamZoomSteps[index]];
+    _zoomStepLabel.text = [NSString stringWithFormat:@"每次缩放：%.2f×", VCamZoomSteps[index]];
 }
 
 - (void)adjustOffsetX:(CGFloat)delta {
